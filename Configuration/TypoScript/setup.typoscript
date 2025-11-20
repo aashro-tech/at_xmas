@@ -1,0 +1,69 @@
+plugin.tx_atxmas_xmas {
+    settings {
+        ch = {$plugin.tx_atxmas_xmas.settings.ch}
+        eXjQuery = {$plugin.tx_atxmas_xmas.settings.eXjQuery}
+        
+        minsize = {$plugin.tx_atxmas_xmas.settings.minsize}
+        maxsize = {$plugin.tx_atxmas_xmas.settings.maxsize}
+        multiplier = {$plugin.tx_atxmas_xmas.settings.multiplier}
+        difference = {$plugin.tx_atxmas_xmas.settings.difference}
+        interval = {$plugin.tx_atxmas_xmas.settings.interval}
+        direction = {$plugin.tx_atxmas_xmas.settings.direction}
+
+        activeflake = {$plugin.tx_atxmas_xmas.settings.activeflake}
+        flakecolor = {$plugin.tx_atxmas_xmas.settings.flakecolor}
+
+        activebell = {$plugin.tx_atxmas_xmas.settings.activebell}
+        bellcolor = {$plugin.tx_atxmas_xmas.settings.bellcolor}
+
+        activemusic = {$plugin.tx_atxmas_xmas.settings.activemusic}
+        musiccolor = {$plugin.tx_atxmas_xmas.settings.musiccolor}
+
+        activestar = {$plugin.tx_atxmas_xmas.settings.activestar}
+        starcolor = {$plugin.tx_atxmas_xmas.settings.starcolor}
+    }
+    view {
+        templateRootPaths.0 = EXT:at_xmas/Resources/Private/Templates/
+        templateRootPaths.1 = {$plugin.tx_atxmas_xmas.view.templateRootPath}
+        #partialRootPaths.0 = EXT:at_xmas/Resources/Private/Partials/
+        #partialRootPaths.1 = {$plugin.tx_atxmas_xmas.view.partialRootPath}
+        #layoutRootPaths.0 = EXT:at_xmas/Resources/Private/Layouts/
+        #layoutRootPaths.1 = {$plugin.tx_atxmas_xmas.view.layoutRootPath}
+    }
+    features {
+        #skipDefaultArguments = 1
+        # if set to 1, the enable fields are ignored in BE context
+        ignoreAllEnableFieldsInBe = 0
+    }
+    mvc {
+        #callDefaultActionIfActionCantBeResolved = 1
+    }
+}
+page {
+    includeCSS {
+        50 = https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css
+    }
+    includeJSFooter {
+        100 = https://code.jquery.com/jquery-3.2.1.min.js
+        100.integrity = sha384-xBuQ/xzmlsLoJpyjoggmTEz8OWUFM0/RC5BsqQBDX2v5cMvDHcMakNTNrHIW2I5f
+        100.crossorigin = anonymous
+        100.if.isTrue = {$plugin.tx_atxmas_xmas.settings.eXjQuery}
+        200 = EXT:at_xmas/Resources/Public/js/jquery.snow.js
+        200.if.isTrue = {$plugin.tx_atxmas_xmas.settings.ch}
+    }
+    111240 >
+    111240 = USER
+    111240 {
+        userFunc = TYPO3\CMS\Extbase\Core\Bootstrap->run
+        pluginName = xmas
+        extensionName = AtXmas
+        controller = AtXmas
+        vendorName = Xmas
+        action = list
+        switchableControllerActions {
+            AtXmas {
+                1 = list
+            }
+        }
+    }
+}

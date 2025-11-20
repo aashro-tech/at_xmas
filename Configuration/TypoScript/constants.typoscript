@@ -1,0 +1,59 @@
+# CUSTOM SUBCATEGORIES
+# customsubcategory=300=Properties of Icons
+# customsubcategory=310=Edit Icons
+
+plugin.tx_atxmas_xmas {
+    settings {
+        # cat=plugin.tx_atxmas_xmas/file; type=boolean; label=Do you want to add Snow Fall ? (FE): If you enable this option then snow effects will be shown.
+        ch = 1
+
+        # cat=plugin.tx_atxmas_xmas/file; type=boolean; label=Do you want to add an external JQuery?
+        eXjQuery = 1
+
+        # cat=plugin.tx_atxmas_xmas/300/01; type=int; label=Minnimum Size: Set Minimum size for all icons.
+        minsize = 20
+
+        # cat=plugin.tx_atxmas_xmas/300/02; type=int; label=Maximum Size: Set Maximum size for all icons.
+        maxsize = 50
+
+        # cat=plugin.tx_atxmas_xmas/300/03; type=int; label=Fall Time Multiplier
+        multiplier = 3
+
+        # cat=plugin.tx_atxmas_xmas/300/04; type=int; label=Fall Time Difference
+        difference = 10000
+
+        # cat=plugin.tx_atxmas_xmas/300/05; type=int; label=Spawn Interval
+        interval = 100
+
+        # cat=plugin.tx_atxmas_xmas/300/06; type=int; label=Snow Direction
+        direction = 280
+
+        # cat=plugin.tx_atxmas_xmas/310/07; type=boolean; label=Do you want to add Flake Icon ?
+        activeflake = 1
+
+        # cat=plugin.tx_atxmas_xmas/310/08; type=color; label=Color of Flake Icon:You can change color.
+        flakecolor = #0F8A5F
+
+        # cat=plugin.tx_atxmas_xmas/310/09; type=boolean; label=Do you want to add Bell Icon ?
+        activebell = 1
+
+        # cat=plugin.tx_atxmas_xmas/310/10; type=color; label=Color of Bell Icon:You can change color.
+        bellcolor = #EDCC11
+
+        # cat=plugin.tx_atxmas_xmas/310/11; type=boolean; label=Do you want to add Music Icon ?
+        activemusic = 1
+
+        # cat=plugin.tx_atxmas_xmas/310/12; type=color; label=Color of Music Icon:You can change color.
+        musiccolor = #F50A0A
+
+        # cat=plugin.tx_atxmas_xmas/310/13; type=boolean; label=Do you want to add Star Icon ?
+        activestar = 1
+
+        # cat=plugin.tx_atxmas_xmas/310/14; type=color; label=Color of Star Icon:You can change color.
+        starcolor = #1A0EF5
+    }
+    view {
+        # cat=plugin.tx_atxmas_xmas/file; type=string; label=Path to template root (FE)
+        templateRootPath = EXT:at_xmas/Resources/Private/Templates/
+    }
+}

@@ -1,0 +1,9 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Xmas\AtXmas\Controller\AtXmasController:
+    class: Xmas\AtXmas\Controller\AtXmasController
+    arguments: []
