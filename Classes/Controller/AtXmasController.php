@@ -49,7 +49,7 @@ class AtXmasController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControlle
 
         $activeflake = $this->settings['activeflake'];
         $flakecolor = $this->settings['flakecolor'];
-        $flakeicon = '<i class="far fa-snowflake fa-spin" aria-hidden="true"></i>';
+        $flakeicon = '<i class="fa fa-snowflake fa-spin" aria-hidden="true"></i>';
 
         $activebell = $this->settings['activebell'];
         $bellcolor = $this->settings['bellcolor'];

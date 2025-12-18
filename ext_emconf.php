@@ -1,7 +1,7 @@
 <?php
 
 $EM_CONF[$_EXTKEY] = [
-    'title' => 'Aashro(Xmas)',
+    'title' => '[AASHRO] Xmas',
     'description' => 'It is a snow fall like christmas theme. Choose various snowflake shapes, sizes, colors, and many more edition. You do not need to add its plugin',
     'category' => 'plugin',
     'author' => 'Team Aashro',
@@ -9,10 +9,10 @@ $EM_CONF[$_EXTKEY] = [
     'author_company' => 'Aashro Tech',
     'state' => 'stable',
     'clearCacheOnLoad' => 0,
-    'version' => '1.3.0',
+    'version' => '1.4.0',
     'constraints' => [
         'depends' => [
-            'typo3' => '12.0.0-12.9.99',
+            'typo3' => '11.0.0-13.9.99',
         ],
         'conflicts' => [],
         'suggests' => [],
