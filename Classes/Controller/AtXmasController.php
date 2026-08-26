@@ -45,7 +45,7 @@ class AtXmasController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControlle
             "direction" => $direction
         ];
         $this->view->assign('properties', $properties);
-        
+
 
         $activeflake = $this->settings['activeflake'];
         $flakecolor = $this->settings['flakecolor'];
@@ -53,7 +53,7 @@ class AtXmasController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControlle
 
         $activebell = $this->settings['activebell'];
         $bellcolor = $this->settings['bellcolor'];
-        $bellicon = '<i class="fa-regular fa-bell fa-shake" aria-hidden="true"></i>';
+        $bellicon = '<i class="fa fa-bell fa-shake" aria-hidden="true"></i>';
 
         $activemusic = $this->settings['activemusic'];
         $musiccolor = $this->settings['musiccolor'];
@@ -61,7 +61,7 @@ class AtXmasController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControlle
 
         $activestar = $this->settings['activestar'];
         $starcolor = $this->settings['starcolor'];
-        $staricon = '<i class="fa-regular fa-star fa-spin" aria-hidden="true"></i>';
+        $staricon = '<i class="fa fa-star fa-spin" aria-hidden="true"></i>';
 
         $icons[] = [];
         $icons = [
