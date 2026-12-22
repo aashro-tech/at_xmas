@@ -1,7 +1,7 @@
 {
     "name": "xmas/at-xmas",
     "type": "typo3-cms-extension",
-    "description": "",
+    "description": "It is a snow fall like christmas theme. Choose various snowflake shapes, sizes, colors, and many more edition. You do not need to add its plugin",
     "authors": [
         {
             "name": "Aashro Tech",
@@ -46,3 +46,6 @@
         }
     }
 }
+
+
+

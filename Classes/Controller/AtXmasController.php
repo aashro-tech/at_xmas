@@ -27,67 +27,33 @@ class AtXmasController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControlle
 
     public function listAction(): \Psr\Http\Message\ResponseInterface
     {
-
-        $mizsize = $this->settings['minsize'];
-        $maxsize = $this->settings['maxsize'];
-        $multiplier = $this->settings['multiplier'];
-        $difference = $this->settings['difference'];
-        $interval = $this->settings['interval'];
-        $direction = $this->settings['direction'];
-
-        $properties[] = [];
-        $properties = [
-            "minSize" => $mizsize,
-            "maxSize" => $maxsize,
-            "fallTimeMultiplier" => $multiplier,
-            "fallTimeDifference" => $difference,
-            "spawnInterval" => $interval,
-            "direction" => $direction
-        ];
-        $this->view->assign('properties', $properties);
-
-
-        $activeflake = $this->settings['activeflake'];
-        $flakecolor = $this->settings['flakecolor'];
-        $flakeicon = '<i class="fa fa-snowflake fa-spin" aria-hidden="true"></i>';
-
-        $activebell = $this->settings['activebell'];
-        $bellcolor = $this->settings['bellcolor'];
-        $bellicon = '<i class="fa fa-bell fa-shake" aria-hidden="true"></i>';
-
-        $activemusic = $this->settings['activemusic'];
-        $musiccolor = $this->settings['musiccolor'];
-        $musicicon = '<i class="fa fa-music fa-flip" aria-hidden="true"></i>';
-
-        $activestar = $this->settings['activestar'];
-        $starcolor = $this->settings['starcolor'];
-        $staricon = '<i class="fa fa-star fa-spin" aria-hidden="true"></i>';
-
-        $icons[] = [];
-        $icons = [
-            [
-                "active" => $activeflake,
-                "html" => $flakeicon,
-                "color" => $flakecolor
-            ],
-            [
-                "active" => $activebell,
-                "html" => $bellicon,
-                "color" => $bellcolor
-            ],
-            [
-                "active" => $activemusic,
-                "html" => $musicicon,
-                "color" => $musiccolor
-            ],
-            [
-                "active" => $activestar,
-                "html" => $staricon,
-                "color" => $starcolor
-            ]
+        // type => [active setting, color setting, default color]
+        $types = [
+            'ball' => ['activesnowfall', 'snowfallcolor', '#FFFFFF'],
+            'flake' => ['activeflake', 'flakecolor', '#38BDF8'],
+            'star' => ['activestar', 'starcolor', '#FACC15'],
+            'snowman' => ['activesnowman', 'snowmancolor', '#FFFFFF'],
+            'tree' => ['activetree', 'treecolor', '#22C55E'],
+            'music' => ['activemusic', 'musiccolor', '#EF4444'],
         ];
 
-        $this->view->assign('icons', $icons);
+        $icons = [];
+        foreach ($types as $type => [$active, $color, $default]) {
+            if ((bool)($this->settings[$active] ?? true)) {
+                $icons[] = ['type' => $type, 'color' => ($this->settings[$color] ?? '') ?: $default];
+            }
+        }
+
+        $config = [
+            'minSize' => (int)($this->settings['minsize'] ?? 15),
+            'maxSize' => (int)($this->settings['maxsize'] ?? 35),
+            'fallTimeMultiplier' => (int)($this->settings['multiplier'] ?? 8),
+            'fallTimeDifference' => (int)($this->settings['difference'] ?? 4000),
+            'spawnInterval' => (int)($this->settings['interval'] ?? 400),
+            'icons' => $icons,
+            'direction' => (string)($this->settings['direction'] ?? 'down'),
+        ];
+        $this->view->assign('config', json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP));
 
         return $this->htmlResponse();
     }

@@ -1,0 +1,67 @@
+plugin.tx_atxmas_xmas {
+    settings {
+        eXjQuery = {$plugin.tx_atxmas_xmas.settings.eXjQuery}
+        
+        minsize = {$plugin.tx_atxmas_xmas.settings.minsize}
+        maxsize = {$plugin.tx_atxmas_xmas.settings.maxsize}
+        multiplier = {$plugin.tx_atxmas_xmas.settings.multiplier}
+        difference = {$plugin.tx_atxmas_xmas.settings.difference}
+        interval = {$plugin.tx_atxmas_xmas.settings.interval}
+        direction = {$plugin.tx_atxmas_xmas.settings.direction}
+
+        activesnowfall = {$plugin.tx_atxmas_xmas.settings.activesnowfall}
+        snowfallcolor = {$plugin.tx_atxmas_xmas.settings.snowfallcolor}
+
+        activeflake = {$plugin.tx_atxmas_xmas.settings.activeflake}
+        flakecolor = {$plugin.tx_atxmas_xmas.settings.flakecolor}
+
+        activemusic = {$plugin.tx_atxmas_xmas.settings.activemusic}
+        musiccolor = {$plugin.tx_atxmas_xmas.settings.musiccolor}
+
+        activestar = {$plugin.tx_atxmas_xmas.settings.activestar}
+        starcolor = {$plugin.tx_atxmas_xmas.settings.starcolor}
+        activesnowman = {$plugin.tx_atxmas_xmas.settings.activesnowman}
+        snowmancolor = {$plugin.tx_atxmas_xmas.settings.snowmancolor}
+        activetree = {$plugin.tx_atxmas_xmas.settings.activetree}
+        treecolor = {$plugin.tx_atxmas_xmas.settings.treecolor}
+    }
+    view {
+        templateRootPaths.1 = EXT:at_xmas/Resources/Private/Templates/
+    }
+    features {
+        # if set to 1, the enable fields are ignored in BE context
+        ignoreAllEnableFieldsInBe = 0
+    }
+}
+page {
+    includeCSS {
+        fontawesome = EXT:at_xmas/Resources/Public/css/all.min.css
+        fontawesome.disableCompression = 1
+    }
+    111240 >
+    111240 = USER
+    111240 {
+        userFunc = TYPO3\CMS\Extbase\Core\Bootstrap->run
+        pluginName = xmas
+        extensionName = AtXmas
+        controller = AtXmas
+        vendorName = Xmas
+        action = list
+        switchableControllerActions {
+            AtXmas {
+                1 = list
+            }
+        }
+    }
+}
+
+["{$plugin.tx_atxmas_xmas.settings.eXjQuery}" == "1"]
+page.includeJSFooter {
+    jquery = EXT:at_xmas/Resources/Public/js/jquery-3.2.1.min.js
+    jquery.disableCompression = 1
+
+    snow = EXT:at_xmas/Resources/Public/js/jquery.snow.js
+    snow.disableCompression = 1
+    snow.excludeFromConcatenation = 1
+}
+[END]

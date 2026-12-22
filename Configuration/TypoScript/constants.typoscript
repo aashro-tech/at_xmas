@@ -5,17 +5,17 @@
 plugin.tx_atxmas_xmas {
     settings {
 
-        # cat=plugin.tx_atxmas_xmas/file; type=boolean; label=Do you want to add an external JQuery?:You can disable the jQuery library included with this extension if your site already loads jQuery. If any errors occur after disabling it, please re-enable the option.
+        # cat=plugin.tx_atxmas_xmas/file; type=boolean; label=Disable jQuery if you don't need the snowfall effect on your website.
         eXjQuery = 1
 
         # cat=plugin.tx_atxmas_xmas/300/01; type=int; label=Minnimum Size: Set Minimum size for all icons.
-        minsize = 15
+        minsize = 20
 
         # cat=plugin.tx_atxmas_xmas/300/02; type=int; label=Maximum Size: Set Maximum size for all icons.
         maxsize = 50
 
         # cat=plugin.tx_atxmas_xmas/300/03; type=int; label=Fall Time Multiplier:Controls how long it takes for snowflakes to fall from the top to the bottom of the screen. Typical range is 10 to 50.
-        multiplier = 5
+        multiplier = 10
 
         # cat=plugin.tx_atxmas_xmas/300/04; type=int; label=Fall Time Difference:Adds random variation to the fall duration of each flake, so they don’t all fall in perfect sync. Typical range is 1000 to 15000.
         difference = 10000
@@ -23,31 +23,43 @@ plugin.tx_atxmas_xmas {
         # cat=plugin.tx_atxmas_xmas/300/05; type=int; label=Spawn Interval:How frequently new flakes appear on screen. Typical range is 100 to 1000.
         interval = 400
 
-        # cat=plugin.tx_atxmas_xmas/300/06; type=int; label=Snow Direction:Defines the direction of the snowfall movement using angles
-        direction = 280
+        # cat=plugin.tx_atxmas_xmas/300/06; type=options[Top to Bottom=down,Bottom to Top=up,Left to Right=right,Right to Left=left,Diagonal Down Right=down-right,Diagonal Down Left=down-left]; label=Snow Direction:Choose the direction in which the icons move.
+        direction = down
 
         # cat=plugin.tx_atxmas_xmas/310/07; type=boolean; label=Do you want to add Flake Icon?
         activeflake = 1
 
         # cat=plugin.tx_atxmas_xmas/310/08; type=color; label=Color of Flake Icon:Change Colour of Flake Icon.
-        flakecolor = #0F8A5F
-
-        # cat=plugin.tx_atxmas_xmas/310/09; type=boolean; label=Do you want to add Bell Icon?
-        activebell = 1
-
-        # cat=plugin.tx_atxmas_xmas/310/10; type=color; label=Color of Bell Icon:Change Colour of Bell Icon.
-        bellcolor = #EDCC11
+        flakecolor = #38BDF8
 
         # cat=plugin.tx_atxmas_xmas/310/11; type=boolean; label=Do you want to add Music Icon?
         activemusic = 1
 
         # cat=plugin.tx_atxmas_xmas/310/12; type=color; label=Color of Music Icon:Change Colour of Music Icon.
-        musiccolor = #F50A0A
+        musiccolor = #EF4444
 
         # cat=plugin.tx_atxmas_xmas/310/13; type=boolean; label=Do you want to add Star Icon?
         activestar = 1
 
         # cat=plugin.tx_atxmas_xmas/310/14; type=color; label=Color of Star Icon:Change Colour of Star Icon.
-        starcolor = #1A0EF5
+        starcolor = #F47B12
+
+        # cat=plugin.tx_atxmas_xmas/310/15; type=boolean; label=Do you want to add Snow Ball?
+        activesnowfall = 1
+
+        # cat=plugin.tx_atxmas_xmas/310/16; type=color; label=Color of Snow Ball
+        snowfallcolor = #FFFFFF
+
+        # cat=plugin.tx_atxmas_xmas/310/17; type=boolean; label=Do you want to add Snowman?
+        activesnowman = 1
+
+        # cat=plugin.tx_atxmas_xmas/310/18; type=color; label=Color of Snowman
+        snowmancolor = #FFFFFF
+
+        # cat=plugin.tx_atxmas_xmas/310/19; type=boolean; label=Do you want to add Tree?
+        activetree = 1
+
+        # cat=plugin.tx_atxmas_xmas/310/20; type=color; label=Color of Tree
+        treecolor = #097832
     }
 }

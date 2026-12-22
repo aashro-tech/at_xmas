@@ -1,21 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-    <f:asset.script identifier="identifier123">
-        var snowEffectInterval = jQuery.fn.snow({
-            <f:for each="{properties}" as="pro" key="prokey">
-               {prokey}: {pro},
-            </f:for>
-            target: jQuery("body"),
-            elements: [
-           
-                <f:for each="{icons}" as="ic" key="icokey">
-                    {
-                        <f:if condition="{ic.active} == 1">
-                            html: '{ic.html}',
-                            color: '{ic.color}'
-                        </f:if>
-                    },
-                </f:for>
-            ]
-        });
+    <f:asset.script identifier="atXmasConfig">
+        window.atXmasConfig = {config -> f:format.raw()};
     </f:asset.script>
 </html>
